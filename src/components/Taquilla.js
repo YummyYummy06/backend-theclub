@@ -105,7 +105,7 @@ const verMiTaquilla = async (req, res) => {
         const taquilla = user.id;
 
         console.log(`El usuario ${data.name} tiene reservada la taquilla número: ${taquilla}`)
-        return res.status(200).json({ message: `El usuario ${data.name} tiene reservada la taquilla número: ${taquilla}` })
+        return res.status(200).json({ message: `User: ${data.name} Locker: ${taquilla}` })
 
     } catch (error) {
 
