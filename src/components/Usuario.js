@@ -78,7 +78,16 @@ const logearUsuario = async (req, res) => {
 
 
         console.log('Login exitoso para el usuario:', user, token);
-        res.cookie('authToken', token, { httpOnly: true }).json({ message: `El usuario ${user.name} ha iniciado sesión con éxito`, email: user.email, name: user.name });// Envio la cookie al cliente con el token
+        res.cookie('authToken', token, {
+            httpOnly: true,
+            secure: true,       // Obligatorio para HTTPS (Render lo usa)
+            sameSite: 'none',   // Obligatorio para comunicación entre dominios diferentes
+            maxAge: 2 * 60 * 60 * 1000 // 2 horas en milisegundos
+        }).json({
+            message: `El usuario ${user.name} ha iniciado sesión con éxito`,
+            email: user.email,
+            name: user.name
+        });
     }
     catch (error) {
 
