@@ -104,7 +104,11 @@ const logOutUsuario = async (req, res) => {
         return res.status(400).json({ error: 'No tiene autorización de acceso' }); // Si no hay token en las cookies, no tiene autorizacion
     }
 
-    res.clearCookie('authToken').json({ message: 'Cierre de sesión exitoso' });// Elimino la cookie del token en el cliente
+    res.clearCookie('authToken', {
+        httpOnly: true,
+        secure: true,
+        sameSite: 'none'
+    }).json({ message: 'Cierre de sesión exitoso' });// Elimino la cookie del token en el cliente
 
 };
 
